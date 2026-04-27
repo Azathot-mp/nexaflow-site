@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaFlow | Agência de Automação e IA</title>
+    <meta name="description" content="Transforme sua empresa com CRM, Automação e Inteligência Artificial.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="assets/logo.png" alt="NexaFlow Logo" class="logo">
+            <span class="logo-text">NexaFlow</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#dores">Soluções</a></li>
+            <li><a href="#servicos">Skills</a></li>
+            <li><a href="#cases">Cases</a></li>
+            <li><a href="#contato" class="btn-primary">Fale com Especialista</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <h1>Pare de perder vendas no WhatsApp. Escale com <span>Automação & IA</span>.</h1>
+            <p>Nós transformamos empresas desorganizadas em máquinas previsíveis de vendas através de CRM, integrações e Dashboards.</p>
+            <div class="hero-buttons">
+                <a href="#contato" class="btn-primary pulse">Quero uma Auditoria Grátis</a>
+                <a href="quiz.html" class="btn-quiz-hero"><i class="fa-solid fa-magnifying-glass-chart"></i> Fazer Diagnóstico Gratuito</a>
+                <a href="#cases" class="btn-secondary">Ver Cases de Sucesso</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Apresentação Section -->
+    <section id="video" class="video-section">
+        <h2 class="section-title">A Revolução do seu Negócio em 2 Minutos</h2>
+        <p class="section-subtitle">Assista ao vídeo abaixo e entenda exatamente como a nossa tecnologia opera nos bastidores.</p>
+        <div class="video-container fade-in">
+            <!-- Player VSL Interativo criado com Javascript -->
+            <div class="custom-video-player" id="nexa-vsl">
+                <!-- Imagens Futuristas em 8K (Unsplash Placeholders) -->
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2000" class="vsl-slide active" alt="Cena 1">
+                <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=2000" class="vsl-slide" alt="Cena 2">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=2000" class="vsl-slide" alt="Cena 3">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2000" class="vsl-slide" alt="Cena 4">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2000" class="vsl-slide" alt="Cena 5">
+                
+                <div class="vsl-overlay"></div>
+                
+                <!-- Play button -->
+                <div class="vsl-play-screen" id="vsl-start">
+                    <i class="fa-solid fa-play"></i>
+                    <span>INICIAR VÍDEO</span>
+                </div>
+
+                <!-- Subtitles -->
+                <div class="vsl-subtitles" id="vsl-subs"></div>
+                
+                <!-- Progress bar -->
+                <div class="vsl-progress">
+                    <div class="vsl-progress-bar" id="vsl-bar"></div>
+                </div>
+            </div>
+            <!-- Trilha Sonora de Fundo -->
+            <audio id="vsl-audio" loop>
+                <source src="https://cdn.pixabay.com/audio/2022/01/18/audio_d0a13f69d2.mp3" type="audio/mpeg">
+            </audio>
+            <p class="video-caption">Apresentação Institucional 8K - NexaFlow AI</p>
+        </div>
+    </section>
+
+    <!-- Dores vs Soluções -->
+    <section id="dores" class="pains-solutions">
+        <h2 class="section-title">Por que você está deixando dinheiro na mesa?</h2>
+        <div class="pains-container">
+            <div class="pain-card fade-in">
+                <div class="pain">
+                    <i class="fa-solid fa-triangle-exclamation text-red"></i>
+                    <h4>A Dor</h4>
+                    <p>Atendimento lento. Leads chegam de madrugada ou no fim de semana e esfriam.</p>
+                </div>
+                <div class="solution">
+                    <i class="fa-solid fa-check-circle text-green"></i>
+                    <h4>A Solução</h4>
+                    <p>Robôs de qualificação 24/7. O lead é atendido instantaneamente e agendado.</p>
+                </div>
+            </div>
+            <div class="pain-card fade-in delay-1">
+                <div class="pain">
+                    <i class="fa-solid fa-triangle-exclamation text-red"></i>
+                    <h4>A Dor</h4>
+                    <p>Vendedores perdem o histórico e esquecem de fazer follow-up.</p>
+                </div>
+                <div class="solution">
+                    <i class="fa-solid fa-check-circle text-green"></i>
+                    <h4>A Solução</h4>
+                    <p>Integração total com CRM. Lembretes automáticos e histórico centralizado.</p>
+                </div>
+            </div>
+            <div class="pain-card fade-in delay-2">
+                <div class="pain">
+                    <i class="fa-solid fa-triangle-exclamation text-red"></i>
+                    <h4>A Dor</h4>
+                    <p>Falta de visibilidade. Você não sabe qual campanha ou vendedor traz lucro.</p>
+                </div>
+                <div class="solution">
+                    <i class="fa-solid fa-check-circle text-green"></i>
+                    <h4>A Solução</h4>
+                    <p>Dashboards em tempo real. Decisões baseadas em dados precisos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Skills Section -->
+    <section id="servicos" class="services">
+        <h2 class="section-title">Nossas Skills e Tecnologias</h2>
+        <div class="cards-container">
+            <div class="card fade-in">
+                <i class="fa-solid fa-robot card-icon"></i>
+                <h3>Robôs Funcionários</h3>
+                <p>Criamos agentes de IA para automatizar processos repetitivos. Desde atendimento inicial no WhatsApp até a qualificação de leads complexos, liberando sua equipe humana para fechar vendas.</p>
+            </div>
+            <div class="card fade-in delay-1">
+                <i class="fa-solid fa-clone card-icon"></i>
+                <h3>Clonagem de Estrutura</h3>
+                <p>Mapeamos e replicamos ecossistemas de vendas validados. Copiamos o que funciona no seu melhor concorrente e adaptamos fluxos perfeitos para o seu negócio operar em escala.</p>
+            </div>
+            <div class="card fade-in delay-2">
+                <i class="fa-solid fa-chart-pie card-icon"></i>
+                <h3>Analisador de Tendências</h3>
+                <p>Dashboards preditivos com IA. Não apenas mostramos o que aconteceu, mas usamos IA para analisar padrões de vendas e prever tendências do seu funil comercial.</p>
+            </div>
+            <div class="card fade-in">
+                <i class="fa-solid fa-brain card-icon"></i>
+                <h3>Fundação CRM</h3>
+                <p>Arquitetura de dados para o time comercial. Implementamos ferramentas como Pipedrive ou Kommo para que nenhum lead seja esquecido.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cases de Sucesso Section -->
+    <section id="cases" class="cases">
+        <h2 class="section-title">Cases de Sucesso</h2>
+
+        <div class="case-item fade-in">
+            <div class="case-text">
+                <span class="case-badge">Imobiliária Prime</span>
+                <h3>Aumento de 40% em Conversão com Integração Omnichannel</h3>
+                <p><strong>O Desafio:</strong> Leads vindos de anúncios no Facebook Ads demoravam até 4 horas para serem atendidos pelos corretores. A taxa de no-show (não comparecimento às visitas) passava de 30%.</p>
+                <p><strong>A Solução NexaFlow:</strong> Implementamos um <strong>Robô Funcionário</strong> via n8n. No instante em que o lead clica no anúncio, os dados são enviados ao CRM (Pipedrive). Um robô de WhatsApp chama o cliente em 5 segundos, qualifica o perfil de compra e já agenda a visita. 24h antes da visita, uma automação envia lembrete automático.</p>
+                <ul class="case-results">
+                    <li><i class="fa-solid fa-arrow-trend-up"></i> Tempo de resposta: de 4h para 5 segundos.</li>
+                    <li><i class="fa-solid fa-arrow-trend-up"></i> Aumento de 40% nas visitas realizadas.</li>
+                    <li><i class="fa-solid fa-arrow-trend-up"></i> Dashboards em tempo real de performance por corretor.</li>
+                </ul>
+            </div>
+            <div class="case-image">
+                <img src="assets/case1.png" alt="Dashboard de Performance de Vendas">
+                <p class="img-caption">Visão em tempo real do Dashboard construído (Looker Studio)</p>
+            </div>
+        </div>
+
+        <div class="case-item reverse fade-in delay-1">
+            <div class="case-text">
+                <span class="case-badge">Clínica Estética Advanced</span>
+                <h3>Automação de Processos Repetitivos e Clonagem de Estrutura</h3>
+                <p><strong>O Desafio:</strong> As recepcionistas passavam 70% do dia enviando mensagens manuais para confirmar agendamentos e responder dúvidas comuns sobre os procedimentos.</p>
+                <p><strong>A Solução NexaFlow:</strong> Realizamos uma <strong>Clonagem de Estrutura</strong> de agendamento de alta performance. Desenvolvemos fluxos complexos onde a IA analisa a intenção do cliente (Dúvida vs Agendamento). Integramos a agenda médica diretamente ao WhatsApp.</p>
+                <ul class="case-results">
+                    <li><i class="fa-solid fa-arrow-trend-up"></i> 70% de tempo economizado para a recepção.</li>
+                    <li><i class="fa-solid fa-arrow-trend-up"></i> +120 agendamentos mensais realizados 100% por IA.</li>
+                    <li><i class="fa-solid fa-arrow-trend-up"></i> Faturamento recorde no primeiro mês de implantação.</li>
+                </ul>
+            </div>
+            <div class="case-image">
+                <div class="mock-workflow">
+                    <div class="node"><i class="fa-brands fa-whatsapp"></i> Recebe Mensagem</div>
+                    <div class="line"></div>
+                    <div class="node ai"><i class="fa-solid fa-brain"></i> IA Analisa Intenção</div>
+                    <div class="line"></div>
+                    <div class="node split">
+                        <div class="sub-node"><i class="fa-regular fa-calendar-check"></i> Agenda CRM</div>
+                        <div class="sub-node"><i class="fa-solid fa-comment-dots"></i> Responde Dúvida</div>
+                    </div>
+                </div>
+                <p class="img-caption">Estrutura visual da automação de agendamento (n8n)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lead Capture Section -->
+    <section id="contato" class="contact">
+        <div class="contact-box fade-in">
+            <h2>Pronto para estruturar sua empresa?</h2>
+            <p>Preencha os dados e receba o contato dos nossos especialistas para um diagnóstico gratuito em até 5 minutos.</p>
+            
+            <form id="lead-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-user input-icon"></i>
+                    <input type="text" id="name" required placeholder="Seu Nome e Sobrenome">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-building input-icon"></i>
+                    <input type="text" id="company" required placeholder="Nome da sua Empresa">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope input-icon"></i>
+                    <input type="email" id="email" required placeholder="Seu melhor e-mail corporativo">
+                </div>
+                <div class="input-group">
+                    <i class="fa-brands fa-whatsapp input-icon"></i>
+                    <input type="tel" id="phone" required placeholder="WhatsApp (com DDD)">
+                </div>
+                <button type="submit" class="btn-primary w-100">Agendar Diagnóstico Agora <i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+            <div id="form-message" class="hidden">
+                <i class="fa-solid fa-circle-check"></i> <span id="form-message-text"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <img src="assets/logo.png" alt="NexaFlow Logo" class="footer-logo">
+            <p>&copy; 2026 NexaFlow AI & Automation. Todos os direitos reservados.</p>
+            <p class="footer-subtext">CNPJ: 00.000.000/0001-00 | Contato: ola@nexaflow.com.br</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20NexaFlow%20e%20gostaria%20de%20entender%20como%20automatizar%20meu%20neg%C3%B3cio!" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Fale Conosco</span>
+    </a>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

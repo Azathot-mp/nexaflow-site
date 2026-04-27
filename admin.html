@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin | NexaFlow Leads</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--bg:#070B14;--card:#111827;--cyan:#00e5ff;--indigo:#4f46e5;--gray:#94a3b8;--green:#10b981;--red:#ef4444;--yellow:#f59e0b;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{background:var(--bg);color:#fff;min-height:100vh;}
+.header{background:#0b111e;border-bottom:1px solid rgba(255,255,255,0.05);padding:1.5rem 4%;display:flex;align-items:center;justify-content:space-between;}
+.header h1{font-family:'Outfit',sans-serif;font-size:1.6rem;color:var(--cyan);}
+.header span{color:var(--gray);font-size:0.9rem;}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem;padding:2rem 4%;}
+.stat-card{background:var(--card);padding:1.5rem;border-radius:12px;border:1px solid rgba(255,255,255,0.05);}
+.stat-card .val{font-size:2.5rem;font-weight:800;color:var(--cyan);font-family:'Outfit',sans-serif;}
+.stat-card .lbl{color:var(--gray);font-size:0.85rem;margin-top:0.3rem;}
+.controls{padding:0 4% 1.5rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;}
+.search-box{background:var(--card);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:0.7rem 1rem;color:#fff;font-size:0.95rem;width:300px;}
+.search-box:focus{outline:none;border-color:var(--cyan);}
+.btn-export{background:var(--indigo);color:#fff;border:none;padding:0.7rem 1.5rem;border-radius:8px;font-weight:700;cursor:pointer;font-size:0.9rem;}
+.btn-export:hover{background:#4338ca;}
+.table-wrap{padding:0 4% 4rem;overflow-x:auto;}
+table{width:100%;border-collapse:collapse;min-width:900px;}
+th{background:#0b111e;color:var(--gray);font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;padding:1rem 1.2rem;text-align:left;border-bottom:1px solid rgba(255,255,255,0.05);}
+td{padding:1rem 1.2rem;border-bottom:1px solid rgba(255,255,255,0.03);font-size:0.9rem;color:var(--gray);vertical-align:top;}
+tr:hover td{background:rgba(255,255,255,0.02);}
+.score-badge{padding:0.3rem 0.8rem;border-radius:20px;font-weight:700;font-size:0.8rem;}
+.score-high{background:rgba(16,185,129,0.15);color:var(--green);}
+.score-mid{background:rgba(245,158,11,0.15);color:var(--yellow);}
+.score-low{background:rgba(239,68,68,0.15);color:var(--red);}
+.dores-tags{display:flex;flex-wrap:wrap;gap:4px;}
+.tag{background:rgba(0,229,255,0.08);color:var(--cyan);padding:2px 8px;border-radius:4px;font-size:0.75rem;border:1px solid rgba(0,229,255,0.2);}
+.empty{text-align:center;padding:4rem;color:var(--gray);}
+.detail-btn{background:transparent;border:1px solid rgba(255,255,255,0.1);color:var(--gray);padding:0.4rem 0.8rem;border-radius:6px;cursor:pointer;font-size:0.8rem;}
+.detail-btn:hover{border-color:var(--cyan);color:var(--cyan);}
+/* Modal */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:100;align-items:center;justify-content:center;padding:2rem;}
+.modal-bg.open{display:flex;}
+.modal{background:var(--card);border-radius:16px;padding:2.5rem;max-width:700px;width:100%;max-height:80vh;overflow-y:auto;border:1px solid rgba(0,229,255,0.2);}
+.modal h3{font-family:'Outfit',sans-serif;font-size:1.5rem;margin-bottom:1.5rem;color:var(--cyan);}
+.modal-row{margin-bottom:1.2rem;}
+.modal-row label{display:block;color:var(--gray);font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.3rem;}
+.modal-row p{color:#fff;line-height:1.6;font-size:0.95rem;}
+.modal-close{float:right;background:transparent;border:none;color:var(--gray);font-size:1.5rem;cursor:pointer;margin-top:-0.5rem;}
+</style>
+</head>
+<body>
+<div class="header">
+    <h1><i class="fa-solid fa-chart-bar" style="margin-right:10px"></i>NexaFlow — Painel de Leads</h1>
+    <span id="last-updated">Carregando...</span>
+</div>
+<div class="stats">
+    <div class="stat-card"><div class="val" id="stat-total">0</div><div class="lbl">Total de Leads</div></div>
+    <div class="stat-card"><div class="val" id="stat-hot">0</div><div class="lbl">Leads Quentes (Score ≥60)</div></div>
+    <div class="stat-card"><div class="val" id="stat-avg">0</div><div class="lbl">Score Médio</div></div>
+    <div class="stat-card"><div class="val" id="stat-today">0</div><div class="lbl">Leads Hoje</div></div>
+</div>
+<div class="controls">
+    <input class="search-box" type="text" id="search" placeholder="Buscar por nome, email, empresa..." oninput="renderTable()">
+    <button class="btn-export" onclick="exportCSV()"><i class="fa-solid fa-download"></i> Exportar CSV</button>
+</div>
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr>
+            <th>#</th><th>Nome / Empresa</th><th>Contato</th><th>Setor</th>
+            <th>Faturamento</th><th>Dores</th><th>Score</th><th>Data</th><th></th>
+        </tr>
+    </thead>
+    <tbody id="leads-tbody"></tbody>
+</table>
+</div>
+
+<!-- Modal detalhe -->
+<div class="modal-bg" id="modal-bg" onclick="closeModal(event)">
+    <div class="modal" id="modal-content">
+        <button class="modal-close" onclick="document.getElementById('modal-bg').classList.remove('open')">×</button>
+        <h3 id="modal-title"></h3>
+        <div id="modal-body"></div>
+    </div>
+</div>
+
+<script>
+let allLeads = [];
+
+async function loadLeads(){
+    try{
+        const r = await fetch('/api/leads');
+        allLeads = await r.json();
+    } catch(e){
+        // Fallback: ler do localStorage
+        allLeads = JSON.parse(localStorage.getItem('nexaflow_leads')||'[]').reverse();
+    }
+    updateStats();
+    renderTable();
+    document.getElementById('last-updated').textContent = 'Atualizado: ' + new Date().toLocaleTimeString('pt-BR');
+}
+
+function updateStats(){
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('stat-total').textContent = allLeads.length;
+    document.getElementById('stat-hot').textContent = allLeads.filter(l=>l.score>=60).length;
+    const avg = allLeads.length ? Math.round(allLeads.reduce((a,b)=>a+(b.score||0),0)/allLeads.length) : 0;
+    document.getElementById('stat-avg').textContent = avg;
+    document.getElementById('stat-today').textContent = allLeads.filter(l=>(l.criado_em||l.timestamp||'').startsWith(today)).length;
+}
+
+function renderTable(){
+    const q = document.getElementById('search').value.toLowerCase();
+    const filtered = allLeads.filter(l=>
+        (l.nome||'').toLowerCase().includes(q)||
+        (l.email||'').toLowerCase().includes(q)||
+        (l.empresa||'').toLowerCase().includes(q)
+    );
+    const tb = document.getElementById('leads-tbody');
+    if(!filtered.length){tb.innerHTML='<tr><td colspan="9" class="empty">Nenhum lead encontrado.</td></tr>';return;}
+    tb.innerHTML = filtered.map((l,i)=>`
+        <tr>
+            <td>${l.id||i+1}</td>
+            <td><strong style="color:#fff">${l.nome||'—'}</strong><br><small>${l.empresa||''}</small></td>
+            <td>${l.email||'—'}<br><small style="color:var(--green)">${l.whatsapp||''}</small></td>
+            <td>${l.setor||'—'}</td>
+            <td>${l.faturamento||'—'}</td>
+            <td>${renderDores(l.dores)}</td>
+            <td>${renderScore(l.score||0)}</td>
+            <td><small>${(l.criado_em||l.timestamp||'').substring(0,16)}</small></td>
+            <td><button class="detail-btn" onclick='openModal(${JSON.stringify(JSON.stringify(l))})'>Ver</button></td>
+        </tr>`).join('');
+}
+
+function renderDores(dores){
+    if(!dores) return '—';
+    return '<div class="dores-tags">'+dores.split(' | ').map(d=>`<span class="tag">${d.substring(0,30)}...</span>`).join('')+'</div>';
+}
+
+function renderScore(score){
+    const cls = score>=60?'score-high':score>=30?'score-mid':'score-low';
+    return `<span class="score-badge ${cls}">${score}</span>`;
+}
+
+function openModal(jsonStr){
+    const l = JSON.parse(jsonStr);
+    document.getElementById('modal-title').textContent = (l.nome||'Lead') + ' — Diagnóstico Completo';
+    const fields = [
+        ['Empresa', l.empresa], ['E-mail', l.email], ['WhatsApp', l.whatsapp],
+        ['Setor', l.setor], ['Equipe Comercial', l.equipe_comercial],
+        ['Volume de Leads/mês', l.volume_leads], ['Faturamento', l.faturamento],
+        ['Dores Selecionadas', (l.dores||'').replace(/ \| /g,'\n')],
+        ['Maior problema (em palavras)', l.maior_problema],
+        ['Ferramenta atual', l.ferramenta_atual],
+        ['Tentativas anteriores', l.tentativas_anteriores],
+        ['Objetivo em 30 dias', l.objetivo_30_dias],
+        ['Score de Qualificação', `${l.score||0}/100`],
+        ['Recebido em', l.criado_em||l.timestamp]
+    ];
+    document.getElementById('modal-body').innerHTML = fields.filter(f=>f[1]).map(f=>`
+        <div class="modal-row">
+            <label>${f[0]}</label>
+            <p style="white-space:pre-line">${f[1]}</p>
+        </div>`).join('');
+    document.getElementById('modal-bg').classList.add('open');
+}
+
+function closeModal(e){
+    if(e.target.id==='modal-bg') document.getElementById('modal-bg').classList.remove('open');
+}
+
+function exportCSV(){
+    if(!allLeads.length){alert('Nenhum lead para exportar.');return;}
+    const keys = ['id','nome','empresa','email','whatsapp','setor','equipe_comercial','volume_leads','faturamento','score','dores','maior_problema','ferramenta_atual','tentativas_anteriores','objetivo_30_dias','criado_em'];
+    const csv = [keys.join(';'), ...allLeads.map(l=>keys.map(k=>`"${(l[k]||'').toString().replace(/"/g,"''")}"`).join(';'))].join('\n');
+    const a = document.createElement('a');
+    a.href = 'data:text/csv;charset=utf-8,\uFEFF' + encodeURIComponent(csv);
+    a.download = `nexaflow_leads_${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+}
+
+loadLeads();
+setInterval(loadLeads, 30000); // Atualiza a cada 30s
+</script>
+</body>
+</html>

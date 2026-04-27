@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+leads.db
+.env
+*.mp3
+assets/narration/

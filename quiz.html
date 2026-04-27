@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico Gratuito | NexaFlow</title>
+    <meta name="description" content="Descubra o gargalo que está impedindo seu negócio de crescer. Quiz gratuito da NexaFlow.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/quiz.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="quiz-body">
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="assets/logo.png" alt="NexaFlow Logo" class="logo">
+            <span class="logo-text">NexaFlow</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">← Voltar ao Site</a></li>
+        </ul>
+    </nav>
+
+    <div class="quiz-wrapper">
+
+        <!-- Tela de Boas-vindas -->
+        <div class="quiz-screen active" id="screen-welcome">
+            <div class="quiz-welcome-content">
+                <div class="quiz-icon-hero"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                <span class="quiz-badge">Diagnóstico Gratuito</span>
+                <h1>Vamos descobrir o que está travando seu negócio.</h1>
+                <p>Em menos de 3 minutos, vou te mostrar exatamente onde sua empresa está deixando dinheiro na mesa — e qual solução resolve isso.</p>
+                <ul class="quiz-benefits">
+                    <li><i class="fa-solid fa-check"></i> 100% gratuito e sem compromisso</li>
+                    <li><i class="fa-solid fa-check"></i> Plano personalizado ao final</li>
+                    <li><i class="fa-solid fa-check"></i> Especialista entra em contato em até 24h</li>
+                </ul>
+                <button class="btn-primary btn-quiz-start" onclick="startQuiz()">Quero meu Diagnóstico Agora <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div class="quiz-screen" id="screen-quiz">
+            <!-- Barra de progresso -->
+            <div class="quiz-progress-wrap">
+                <div class="quiz-progress-bar-outer">
+                    <div class="quiz-progress-bar-inner" id="quiz-progress"></div>
+                </div>
+                <span class="quiz-progress-label" id="quiz-step-label">Passo 1 de 9</span>
+            </div>
+
+            <!-- Steps -->
+            <div class="quiz-steps-container" id="quiz-steps">
+
+                <!-- Step 1: Setor -->
+                <div class="quiz-step" data-step="1">
+                    <p class="step-tag">Sobre seu negócio</p>
+                    <h2>Em qual setor a sua empresa atua?</h2>
+                    <p class="step-sub">Isso nos ajuda a entender o contexto do seu mercado.</p>
+                    <div class="options-grid">
+                        <div class="option-card" data-field="setor" data-value="Imobiliário"><i class="fa-solid fa-building"></i> Imobiliário</div>
+                        <div class="option-card" data-field="setor" data-value="Saúde e Clínicas"><i class="fa-solid fa-hospital"></i> Saúde / Clínicas</div>
+                        <div class="option-card" data-field="setor" data-value="Varejo e E-commerce"><i class="fa-solid fa-bag-shopping"></i> Varejo / E-commerce</div>
+                        <div class="option-card" data-field="setor" data-value="Educação"><i class="fa-solid fa-graduation-cap"></i> Educação</div>
+                        <div class="option-card" data-field="setor" data-value="Serviços e Consultoria"><i class="fa-solid fa-briefcase"></i> Serviços / Consultoria</div>
+                        <div class="option-card" data-field="setor" data-value="Indústria"><i class="fa-solid fa-industry"></i> Indústria</div>
+                        <div class="option-card" data-field="setor" data-value="Tecnologia"><i class="fa-solid fa-laptop-code"></i> Tecnologia</div>
+                        <div class="option-card" data-field="setor" data-value="Outro"><i class="fa-solid fa-ellipsis"></i> Outro</div>
+                    </div>
+                    <div class="text-complement" id="setor-outro" style="display:none;">
+                        <input type="text" class="quiz-input" placeholder="Qual setor? (opcional)" data-field="setor_outro">
+                    </div>
+                    <button class="btn-next" onclick="nextStep()">Continuar <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Step 2: Tamanho da equipe -->
+                <div class="quiz-step" data-step="2">
+                    <p class="step-tag">Sobre seu negócio</p>
+                    <h2>Quantas pessoas trabalham no comercial (vendas e atendimento)?</h2>
+                    <p class="step-sub">Inclua vendedores, SDRs e atendentes.</p>
+                    <div class="options-grid grid-2">
+                        <div class="option-card" data-field="equipe_comercial" data-value="Só eu mesmo"><i class="fa-solid fa-user"></i> Só eu mesmo</div>
+                        <div class="option-card" data-field="equipe_comercial" data-value="2 a 5 pessoas"><i class="fa-solid fa-user-group"></i> 2 a 5 pessoas</div>
+                        <div class="option-card" data-field="equipe_comercial" data-value="6 a 15 pessoas"><i class="fa-solid fa-users"></i> 6 a 15 pessoas</div>
+                        <div class="option-card" data-field="equipe_comercial" data-value="Mais de 15"><i class="fa-solid fa-building-user"></i> Mais de 15</div>
+                    </div>
+                    <button class="btn-next" onclick="nextStep()">Continuar <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Step 3: Volume de leads -->
+                <div class="quiz-step" data-step="3">
+                    <p class="step-tag">Sobre seu funil de vendas</p>
+                    <h2>Quantos leads (contatos interessados) você recebe por mês, em média?</h2>
+                    <p class="step-sub">Inclua WhatsApp, Instagram, e-mail e indicações.</p>
+                    <div class="options-grid grid-2">
+                        <div class="option-card" data-field="volume_leads" data-value="Menos de 20"><i class="fa-solid fa-signal"></i> Menos de 20</div>
+                        <div class="option-card" data-field="volume_leads" data-value="20 a 100"><i class="fa-solid fa-signal"></i> 20 a 100</div>
+                        <div class="option-card" data-field="volume_leads" data-value="100 a 500"><i class="fa-solid fa-signal"></i> 100 a 500</div>
+                        <div class="option-card" data-field="volume_leads" data-value="Mais de 500"><i class="fa-solid fa-signal"></i> Mais de 500</div>
+                    </div>
+                    <button class="btn-next" onclick="nextStep()">Continuar <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Step 4: Dor principal (multi-select) -->
+                <div class="quiz-step" data-step="4">
+                    <p class="step-tag">Suas dores</p>
+                    <h2>Quais dessas situações você reconhece no seu negócio hoje? <span class="multi-hint">(pode marcar mais de uma)</span></h2>
+                    <div class="options-grid grid-1 multi-select">
+                        <div class="option-card" data-field="dores" data-value="Demoro muito para responder leads e perco vendas"><i class="fa-solid fa-clock"></i> Demoro muito para responder leads e perco vendas</div>
+                        <div class="option-card" data-field="dores" data-value="Meu time esquece de fazer follow-up com clientes"><i class="fa-solid fa-bell-slash"></i> Meu time esquece de fazer follow-up com clientes</div>
+                        <div class="option-card" data-field="dores" data-value="Não tenho visibilidade dos resultados de vendas"><i class="fa-solid fa-eye-slash"></i> Não tenho visibilidade dos resultados de vendas</div>
+                        <div class="option-card" data-field="dores" data-value="Perco muito tempo em tarefas repetitivas e manuais"><i class="fa-solid fa-repeat"></i> Perco muito tempo em tarefas repetitivas e manuais</div>
+                        <div class="option-card" data-field="dores" data-value="Não sei qual campanha de marketing traz mais lucro"><i class="fa-solid fa-chart-bar"></i> Não sei qual campanha de marketing traz mais lucro</div>
+                        <div class="option-card" data-field="dores" data-value="Meu processo de vendas é desorganizado e informal"><i class="fa-solid fa-shuffle"></i> Meu processo de vendas é desorganizado e informal</div>
+                        <div class="option-card" data-field="dores" data-value="Meu atendimento pós-venda é fraco e perco clientes"><i class="fa-solid fa-face-frown"></i> Meu atendimento pós-venda é fraco e perco clientes</div>
+                    </div>
+                    <button class="btn-next" onclick="nextStep()">Continuar <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Step 5: Descrever a dor em texto -->
+                <div class="quiz-step" data-step="5">
+                    <p class="step-tag">Aprofundando</p>
+                    <h2>Descreva com suas palavras: qual é o maior problema que você enfrenta no seu negócio hoje?</h2>
+                    <p class="step-sub">Seja honesto — quanto mais detalhe, mais certeiro será o seu diagnóstico.</p>
+                    <textarea class="quiz-textarea" data-field="maior_problema" placeholder="Ex: 'Meus vendedores recebem lead pelo Instagram mas demoram horas para responder. Quando respondem, o cliente já comprou do concorrente. Não consigo acompanhar quem atendeu o quê...'"></textarea>
+                    <button class="btn-next" onclick="nextStep()">Continuar <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Step 6: Ferramentas atuais -->
+                <div class="quiz-step" data-step="6">
+                    <p class="step-tag">Ferramentas atuais</p>
+                    <h2>Como você gerencia seus leads e clientes hoje?</h2>
+                    <p class="step-sub">Escolha a opção que mais se encaixa.</p>
+                    <div class="options-grid grid-1">
+                        <div class="option-card" data-field="ferramenta_atual" data-value="No WhatsApp mesmo, sem organização"><i class="fa-brands fa-whatsapp"></i> No WhatsApp mesmo, sem organização</div>
+                        <div class="option-card" data-field="ferramenta_atual" data-value="Planilha do Excel ou Google Sheets"><i class="fa-solid fa-table"></i> Planilha do Excel ou Google Sheets</div>
+                        <div class="option-card" data-field="ferramenta_atual" data-value="Uso um CRM (Pipedrive, Kommo, HubSpot, etc.)"><i class="fa-solid fa-database"></i> Uso um CRM (Pipedrive, Kommo, HubSpot, etc.)</div>
+                        <div class="option-card" data-field="ferramenta_atual" data-value="Sistema próprio ou ERP da empresa"><i class="fa-solid fa-server"></i> Sistema próprio ou ERP da empresa</div>
+                        <div class="option-card" data-field="ferramenta_atual" data-value="Não gerencio — fica na cabeça do vendedor"><i class="fa-solid fa-head-side-brain"></i> Não gerencio — fica na cabeça do vendedor</div>
+                    </div>
+                    <button class="btn-next" onclick="nextStep()">Continuar <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Step 7: Investimento e maturidade -->
+                <div class="quiz-step" data-step="7">
+                    <p class="step-tag">Maturidade digital</p>
+                    <h2>Você já tentou resolver esses problemas antes? O que aconteceu?</h2>
+                    <p class="step-sub">Pode ser com ferramenta, agência, funcionário — o que for.</p>
+                    <textarea class="quiz-textarea" data-field="tentativas_anteriores" placeholder="Ex: 'Tentei usar o Trello mas ninguém usou. Contratamos uma agência de marketing que não entregou resultado. Compramos um CRM mas ninguém configurou direito...'"></textarea>
+                    <button class="btn-next" onclick="nextStep()">Continuar <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Step 8: Urgência / Sonho -->
+                <div class="quiz-step" data-step="8">
+                    <p class="step-tag">Seu objetivo</p>
+                    <h2>Se você pudesse resolver UM problema agora e ver resultado em 30 dias, qual seria?</h2>
+                    <p class="step-sub">Sem filtro — escreva o que realmente importa para você agora.</p>
+                    <textarea class="quiz-textarea" data-field="objetivo_30_dias" placeholder="Ex: 'Quero que todo lead que entra pelo Instagram seja respondido em menos de 1 minuto, sem eu precisar fazer isso manualmente...'"></textarea>
+                    <button class="btn-next" onclick="nextStep()">Continuar <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Step 9: Faturamento (qualificação) -->
+                <div class="quiz-step" data-step="9">
+                    <p class="step-tag">Perfil da empresa</p>
+                    <h2>Qual é o faturamento mensal aproximado da sua empresa?</h2>
+                    <p class="step-sub">Essa informação é sigilosa e nos ajuda a recomendar a solução certa.</p>
+                    <div class="options-grid grid-2">
+                        <div class="option-card" data-field="faturamento" data-value="Até R$ 30 mil"><i class="fa-solid fa-seedling"></i> Até R$ 30 mil</div>
+                        <div class="option-card" data-field="faturamento" data-value="R$ 30k a R$ 100k"><i class="fa-solid fa-tree"></i> R$ 30k a R$ 100k</div>
+                        <div class="option-card" data-field="faturamento" data-value="R$ 100k a R$ 500k"><i class="fa-solid fa-building"></i> R$ 100k a R$ 500k</div>
+                        <div class="option-card" data-field="faturamento" data-value="Acima de R$ 500k"><i class="fa-solid fa-city"></i> Acima de R$ 500k</div>
+                    </div>
+                    <button class="btn-next" onclick="nextStep()">Ver meu Diagnóstico <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Step 10: Dados de contato -->
+                <div class="quiz-step" data-step="10">
+                    <p class="step-tag">Quase lá!</p>
+                    <h2>Onde enviamos o seu plano de diagnóstico personalizado?</h2>
+                    <p class="step-sub">Um especialista da NexaFlow vai analisar suas respostas e te chamar com um plano específico para o seu caso.</p>
+                    <div class="contact-fields">
+                        <div class="quiz-input-group">
+                            <label><i class="fa-solid fa-user"></i> Seu nome</label>
+                            <input type="text" class="quiz-input" data-field="nome" placeholder="Nome e Sobrenome" required>
+                        </div>
+                        <div class="quiz-input-group">
+                            <label><i class="fa-solid fa-building"></i> Nome da empresa</label>
+                            <input type="text" class="quiz-input" data-field="empresa" placeholder="Nome da sua empresa" required>
+                        </div>
+                        <div class="quiz-input-group">
+                            <label><i class="fa-solid fa-envelope"></i> Seu e-mail</label>
+                            <input type="email" class="quiz-input" data-field="email" placeholder="email@suaempresa.com.br" required>
+                        </div>
+                        <div class="quiz-input-group">
+                            <label><i class="fa-brands fa-whatsapp"></i> WhatsApp</label>
+                            <input type="tel" class="quiz-input" data-field="whatsapp" placeholder="(11) 99999-9999" required>
+                        </div>
+                    </div>
+                    <button class="btn-primary btn-submit" onclick="submitQuiz()">Enviar e Receber meu Diagnóstico <i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+
+            </div><!-- /quiz-steps -->
+        </div><!-- /screen-quiz -->
+
+        <!-- Tela de Conclusão -->
+        <div class="quiz-screen" id="screen-done">
+            <div class="quiz-done-content">
+                <div class="done-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <h2>Diagnóstico recebido!</h2>
+                <p>Suas respostas foram enviadas para nosso time. Um especialista da NexaFlow vai analisar seu caso e entrar em contato <strong>em até 24 horas</strong> com um plano personalizado.</p>
+                <div class="done-next-steps">
+                    <h4>O que acontece agora:</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-magnifying-glass"></i> Nosso time analisa suas respostas</li>
+                        <li><i class="fa-solid fa-file-lines"></i> Preparamos um plano de ação específico para você</li>
+                        <li><i class="fa-brands fa-whatsapp"></i> Te chamamos no WhatsApp para uma call de 20 min</li>
+                    </ul>
+                </div>
+                <a href="index.html" class="btn-secondary">Voltar ao site da NexaFlow</a>
+            </div>
+        </div>
+
+    </div><!-- /quiz-wrapper -->
+
+    <script src="js/quiz.js"></script>
+</body>
+</html>
